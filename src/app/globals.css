@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens — single source of truth for color.
+ * Light mode = :root, dark mode = .dark (toggled on <html>).
+ * The user's color/font guide replaces these values; see docs/ui/design-system.md.
+ */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f6f7f9;
+  --color-fg: #1a1a1a;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-accent: #2563eb;
+  --font-sans: 'Pretendard', system-ui, -apple-system, sans-serif;
+  --content-max: 960px;
+}
+
+.dark {
+  --color-bg: #0d1117;
+  --color-surface: #161b22;
+  --color-fg: #e6edf3;
+  --color-muted: #8b949e;
+  --color-border: #30363d;
+  --color-accent: #58a6ff;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Minimal article typography (no typography plugin, keeps deps light). */
+.prose-basic {
+  line-height: 1.75;
+}
+.prose-basic h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 1.8rem 0 0.8rem;
+}
+.prose-basic h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.4rem 0 0.6rem;
+}
+.prose-basic p {
+  margin: 0.9rem 0;
+}
+.prose-basic ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin: 0.9rem 0;
+}
+.prose-basic li {
+  margin: 0.3rem 0;
+}
+.prose-basic a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.prose-basic code {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.9em;
+}
+.prose-basic pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.prose-basic pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
